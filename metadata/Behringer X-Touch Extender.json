@@ -1,0 +1,17 @@
+{
+  "name": "Behringer X-Touch Extender",
+  "image": "img/Behringer X-Touch Extender.png",
+  "manufacturer": "Behringer",
+  "model": "X-Touch Extender",
+  "author": "MixerCraft",
+  "description": "Profile for the Behringer X-Touch Extender: 16 mixer groups, 16 fader/knob controls, 40 buttons. Supports endless encoders, pitch-bend faders, motor faders, level meters, LED feedback.",
+  "version": "1.0.0",
+  "tags": [
+    "behringer",
+    "endless encoders",
+    "pitch-bend faders",
+    "motor faders",
+    "level meters",
+    "led feedback"
+  ]
+}

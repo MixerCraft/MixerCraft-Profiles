@@ -1,0 +1,16 @@
+{
+  "name": "iCON Platform M+",
+  "image": "img/iCON Platform M+.png",
+  "manufacturer": "iCON",
+  "model": "Platform M+",
+  "author": "MixerCraft",
+  "description": "Profile for the iCON Platform M+: 17 mixer groups, 18 fader/knob controls, 56 buttons. Supports endless encoders, pitch-bend faders, motor faders, LED feedback.",
+  "version": "1.0.0",
+  "tags": [
+    "icon",
+    "endless encoders",
+    "pitch-bend faders",
+    "motor faders",
+    "led feedback"
+  ]
+}

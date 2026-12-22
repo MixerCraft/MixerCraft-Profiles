@@ -1,0 +1,16 @@
+{
+  "name": "Behringer X32 Producer",
+  "image": "img/Behringer X32 Producer.png",
+  "manufacturer": "Behringer",
+  "model": "X32 Producer",
+  "author": "MixerCraft",
+  "description": "Profile for the Behringer X32 Producer: 8 mixer groups, 8 fader/knob controls, 24 buttons. Supports pitch-bend faders, motor faders, level meters, LED feedback.",
+  "version": "1.0.0",
+  "tags": [
+    "behringer",
+    "pitch-bend faders",
+    "motor faders",
+    "level meters",
+    "led feedback"
+  ]
+}

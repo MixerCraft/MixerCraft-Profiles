@@ -1,0 +1,14 @@
+{
+  "name": "Akai Professional Fire",
+  "image": "img/Akai Professional Fire.png",
+  "manufacturer": "Akai Professional",
+  "model": "Fire",
+  "author": "MixerCraft",
+  "description": "Profile for the Akai Professional Fire: 6 mixer groups, 5 fader/knob controls, 21 buttons. Supports endless encoders, LED feedback.",
+  "version": "1.0.0",
+  "tags": [
+    "akai professional",
+    "endless encoders",
+    "led feedback"
+  ]
+}

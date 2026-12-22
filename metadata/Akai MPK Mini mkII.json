@@ -1,0 +1,14 @@
+{
+  "name": "Akai MPK Mini mkII",
+  "image": "img/Akai MPK Mini mkII.png",
+  "manufacturer": "Akai",
+  "model": "MPK Mini mkII",
+  "author": "MixerCraft",
+  "description": "Profile for the Akai MPK Mini mkII: 8 mixer groups, 8 fader/knob controls, 8 buttons. Supports LED feedback, velocity pads.",
+  "version": "1.0.0",
+  "tags": [
+    "akai",
+    "led feedback",
+    "velocity pads"
+  ]
+}
