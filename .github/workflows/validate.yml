@@ -1,0 +1,25 @@
+name: Validate profiles
+
+on:
+  push:
+    branches: [main]
+    paths: ["profiles/**", "img/**", "metadata/**", "scripts/**", ".github/workflows/**"]
+  pull_request:
+    paths: ["profiles/**", "img/**", "metadata/**", "scripts/**", ".github/workflows/**"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: The checks themselves work
+        run: python -m unittest scripts/test_validate.py -v
+      - name: Check every profile, image and metadata file
+        run: python scripts/validate.py
+      - name: Metadata is up to date
+        run: python scripts/build_index.py --check-metadata
+      - name: The gallery builds
+        run: python scripts/build_index.py --out site
