@@ -1,0 +1,13 @@
+{
+  "name": "Worlde EasyControl.9",
+  "image": "img/Worlde EasyControl.9.png",
+  "manufacturer": "Worlde",
+  "model": "EasyControl.9",
+  "author": "MixerCraft",
+  "description": "Profile for the Worlde EasyControl.9: 11 mixer groups, 11 fader/knob controls, 19 buttons. Supports LED feedback.",
+  "version": "1.0.0",
+  "tags": [
+    "worlde",
+    "led feedback"
+  ]
+}

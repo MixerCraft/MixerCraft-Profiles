@@ -1,0 +1,18 @@
+{
+  "name": "iCON QCON Pro G2",
+  "image": "img/iCON QCON Pro G2.png",
+  "manufacturer": "iCON",
+  "model": "QCON Pro G2",
+  "author": "MixerCraft",
+  "description": "Profile for the iCON QCON Pro G2: 9 mixer groups, 17 fader/knob controls, 99 buttons. Supports endless encoders, pitch-bend faders, motor faders, level meters, LED feedback, velocity pads.",
+  "version": "1.0.0",
+  "tags": [
+    "icon",
+    "endless encoders",
+    "pitch-bend faders",
+    "motor faders",
+    "level meters",
+    "led feedback",
+    "velocity pads"
+  ]
+}

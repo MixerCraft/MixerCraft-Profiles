@@ -1,0 +1,13 @@
+{
+  "name": "Korg nanoKONTROL2",
+  "image": "img/Korg nanoKONTROL2.png",
+  "manufacturer": "Korg",
+  "model": "nanoKONTROL2",
+  "author": "MixerCraft",
+  "description": "Profile for the Korg nanoKONTROL2: 16 mixer groups, 16 fader/knob controls, 35 buttons. Supports LED feedback.",
+  "version": "1.0.0",
+  "tags": [
+    "korg",
+    "led feedback"
+  ]
+}

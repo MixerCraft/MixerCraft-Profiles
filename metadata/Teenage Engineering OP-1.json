@@ -1,0 +1,13 @@
+{
+  "name": "Teenage Engineering OP-1",
+  "image": "img/Teenage Engineering OP-1.png",
+  "manufacturer": "Teenage Engineering",
+  "model": "OP-1",
+  "author": "MixerCraft",
+  "description": "Profile for the Teenage Engineering OP-1: 4 mixer groups, 4 fader/knob controls, 54 buttons. Supports endless encoders.",
+  "version": "1.0.0",
+  "tags": [
+    "teenage engineering",
+    "endless encoders"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Akai LPD8",
+  "image": "img/Akai LPD8.png",
+  "manufacturer": "Akai",
+  "model": "LPD8",
+  "author": "MixerCraft",
+  "description": "Profile for the Akai LPD8: 8 mixer groups, 8 fader/knob controls, 8 buttons. Supports velocity pads.",
+  "version": "1.0.0",
+  "tags": [
+    "akai",
+    "velocity pads"
+  ]
+}
