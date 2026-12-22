@@ -1,0 +1,41 @@
+name: Generate Profile Metadata
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    name: Generate and commit metadata
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate metadata
+        run: python scripts/build_index.py --write-metadata
+
+      - name: Validate metadata
+        run: python scripts/build_index.py --check-metadata
+
+      - name: Commit generated metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add metadata/
+
+          if git diff --cached --quiet; then
+            echo "Metadata is already up to date"
+          else
+            git commit -m "Automatically generate profile metadata"
+            git push
+          fi
