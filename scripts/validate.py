@@ -8,7 +8,7 @@ Exit code 1 if anything is wrong. In GitHub Actions, problems are shown as annot
 Errors (must fix): the file is not valid JSON or not shaped like a profile, the name does not match the
 file name, a reference points at a control that does not exist, a control uses an unknown command or an
 out-of-range value, there are no groups, or a profile has no image. Warnings (should fix): no input/output
-port names, `preset` is false, an unusual image size, metadata of the wrong type.
+port names, an unusual image size, metadata of the wrong type.
 
 For the deeper checks MixerCraft itself performs (every fader reachable, export/import round trip, shared
 MIDI addresses), build MixerCraft's `profile-check` tool and run it on the same folder.
@@ -109,8 +109,6 @@ def check_profile(path, f):
     for key in ("input", "output"):
         if not isinstance(data.get(key), str) or not data.get(key):
             f.warn(path, f"no `{key}` port name, so MixerCraft cannot connect or drive LEDs automatically")
-    if data.get("preset") is not True:
-        f.warn(path, "`preset` is not true; library profiles should be marked as presets")
 
     controls, groups = data.get("controls"), data.get("groups")
     if not isinstance(controls, dict) or not controls:
