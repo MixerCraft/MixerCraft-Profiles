@@ -30,7 +30,7 @@ The files for a device share the same name: `profiles/Akai LPD8.json`, `img/Akai
 New profiles and fixes are welcome. You need Python 3.8 or later to run the scripts; there is nothing else to install.
 
 1. Fork the repository and create a branch.
-2. Add your profile as `profiles/<Name>.json`. The file name must exactly match the `name` inside the file, and `preset` should be `true`.
+2. Add your profile as `profiles/<Name>.json`. The file name must exactly match the `name` inside the file.
 3. Add a picture as `img/<Name>.png`. 500×500 to 1000×1000 pixels works best, and it should be under 2 MB.
 4. Generate the metadata file:
 
