@@ -241,21 +241,15 @@
       "type": "input-button",
       "automaticIndicator": true
     },
-    "01EEQ9QP0VJZRS7FERG732Z1CX": {
-      "control": 94,
-      "name": "Media Play",
+    "01EEQ9QP0VWPV0EPMFCJQ5ACND": {
+      "control": 87,
+      "name": "MC",
       "type": "input-button",
       "automaticIndicator": true
     },
-    "01EEQ9QP0VHKQKEFRK6FSENMC7": {
-      "control": 93,
-      "name": "Media Stop",
-      "type": "input-button",
-      "automaticIndicator": true
-    },
-    "01EEQ9QP0VNZX88H82S21P0ZG5": {
-      "control": 95,
-      "name": "Media Record",
+    "01EEQ9QP0VH0SSRWR17ESP16ZB": {
+      "control": 88,
+      "name": "Blank",
       "type": "input-button",
       "automaticIndicator": true
     },
@@ -271,21 +265,27 @@
       "type": "input-button",
       "automaticIndicator": true
     },
-    "01EEQ9QP0VWPV0EPMFCJQ5ACND": {
-      "control": 87,
-      "name": "MC",
-      "type": "input-button",
-      "automaticIndicator": true
-    },
-    "01EEQ9QP0VH0SSRWR17ESP16ZB": {
-      "control": 88,
-      "name": "Blank",
-      "type": "input-button",
-      "automaticIndicator": true
-    },
     "01EEQ9QP0VP1TWHGJ2PC26R0VD": {
       "control": 86,
       "name": "Loop",
+      "type": "input-button",
+      "automaticIndicator": true
+    },
+    "01EEQ9QP0VHKQKEFRK6FSENMC7": {
+      "control": 93,
+      "name": "Media Stop",
+      "type": "input-button",
+      "automaticIndicator": true
+    },
+    "01EEQ9QP0VJZRS7FERG732Z1CX": {
+      "control": 94,
+      "name": "Media Play",
+      "type": "input-button",
+      "automaticIndicator": true
+    },
+    "01EEQ9QP0VNZX88H82S21P0ZG5": {
+      "control": 95,
+      "name": "Media Record",
       "type": "input-button",
       "automaticIndicator": true
     }

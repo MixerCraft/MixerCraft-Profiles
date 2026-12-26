@@ -5,7 +5,7 @@
   "model": "X-TOUCH MINI",
   "author": "MixerCraft",
   "description": "Profile for the Behringer X-TOUCH MINI: 9 mixer groups, 9 fader/knob controls, 26 buttons. Supports endless encoders, pitch-bend faders, LED feedback.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "tags": [
     "behringer",
     "endless encoders",
