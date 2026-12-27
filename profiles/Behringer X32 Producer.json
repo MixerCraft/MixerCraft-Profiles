@@ -2,7 +2,7 @@
   "name": "Behringer X32 Producer",
   "input": "X-USB MIDI IN",
   "output": "X-USB MIDI OUT",
-  "preset": false,
+  "preset": true,
   "groups": {
     "01FMD7RDPR8CGR5Q7GZXRNDDHM": {
       "name": "Fader 1",

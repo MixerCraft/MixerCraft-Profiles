@@ -19,6 +19,12 @@ jobs:
         run: python -m unittest scripts/test_validate.py -v
       - name: Check every profile, image and metadata file
         run: python scripts/validate.py
+      # The same importer and engine as the app: every fader reachable, and nothing lost on export.
+      - name: Every profile loads in MixerCraft
+        run: |
+          git clone --depth 1 https://github.com/MixerCraft/MixerCraft.git "$RUNNER_TEMP/app"
+          rustup update stable && rustup default stable
+          cargo run --release --locked --manifest-path "$RUNNER_TEMP/app/Cargo.toml" -p mixercraft-profile-check -- profiles --img img
       - name: Metadata is up to date
         run: python scripts/build_index.py --check-metadata
       - name: The gallery builds
