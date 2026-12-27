@@ -2,9 +2,6 @@
 
 The official community library of MixerCraft device profiles for MIDI controllers and control surfaces.
 
-> [!NOTE]
-> This repository is a draft and is still being built. Profiles and file formats may change.
-
 A profile tells MixerCraft what the faders, knobs, buttons and LEDs on a controller are, and arranges them into mixer groups. Each profile here comes with a picture of the device and a metadata file.
 
 ## Using a profile
