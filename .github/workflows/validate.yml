@@ -1,0 +1,21 @@
+name: Validate profiles
+
+# A button for contributors: the same check as in the README, run on GitHub.
+# In your fork, open Actions > Validate profiles > Run workflow and pick your branch.
+# It only checks. Nothing is committed or published.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check every profile, image and metadata file
+        run: python scripts/validate.py

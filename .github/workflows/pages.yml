@@ -1,8 +1,9 @@
-name: Validate and publish profiles
+name: Test and publish profiles
 
 # One run does all three, in order: check every profile, generate the metadata, publish the library.
 # Each step starts only when the one before it passed. Pull requests are checked, never committed to
-# or published. One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+# or published. It runs in the MixerCraft repository only; forks have "Validate profiles".
+# One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
 on:
   push:
     branches: [main]
@@ -14,6 +15,8 @@ permissions:
 
 jobs:
   validate:
+    # Skipped in forks, and with it every job that follows.
+    if: github.repository == 'MixerCraft/MixerCraft-Profiles'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

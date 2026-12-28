@@ -40,6 +40,8 @@ New profiles and fixes are welcome. You need Python 3.8 or later to run the scri
    python scripts/validate.py
    ```
 
+   No Python? Push your branch, then in your fork open **Actions › Validate profiles › Run workflow** and pick the branch. GitHub asks you to enable workflows the first time.
+
 6. Test the profile on the real device in MixerCraft, including faders, buttons and any LEDs.
 7. Open a pull request and complete the checklist.
 
