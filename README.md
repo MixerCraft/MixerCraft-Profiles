@@ -6,9 +6,13 @@ A profile tells MixerCraft what the faders, knobs, buttons and LEDs on a control
 
 ## Using a profile
 
+In MixerCraft, open **Store › Profiles**, find your device and press **Install**, then **Use**.
+
+To add one by hand instead:
+
 1. Find your device in the [`profiles`](profiles) folder and open its file.
 2. Select **Download raw file** on GitHub.
-3. In MixerCraft, go to **Profiles › Import** and choose the file, or drop it on the MixerCraft window.
+3. In MixerCraft, open **Profiles** and press **Import…**, or drop the file on the MixerCraft window.
 
 ## Repository structure
 
