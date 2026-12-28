@@ -1,43 +1,85 @@
-name: Publish the profile library
+name: Validate and publish profiles
 
-# Builds the gallery and index.json and publishes them with GitHub Pages.
-# One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+# One run does all three, in order: check every profile, generate the metadata, publish the library.
+# Each step starts only when the one before it passed. Pull requests are checked, never committed to
+# or published. One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
-  build:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/validate.py
-      - run: python scripts/build_index.py --check-metadata
-      - run: python scripts/build_index.py --out site
-      - uses: actions/configure-pages@v5
+      - name: The checks themselves work
+        run: python -m unittest scripts/test_validate.py -v
+      - name: Check every profile, image and metadata file
+        run: python scripts/validate.py
+      # The same importer and engine as the app: every fader reachable, and nothing lost on export.
+      - name: Every profile loads in MixerCraft
+        run: |
+          git clone --depth 1 https://github.com/MixerCraft/MixerCraft.git "$RUNNER_TEMP/app"
+          rustup update stable && rustup default stable
+          cargo run --release --locked --manifest-path "$RUNNER_TEMP/app/Cargo.toml" -p mixercraft-profile-check -- profiles --img img
+
+  metadata:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to commit the generated files
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Adds missing files and fields; an author, description or version already there is kept.
+      - name: Generate metadata
+        run: python scripts/build_index.py --write-metadata
+      - name: Check the metadata
+        run: python scripts/build_index.py --check-metadata
+      - name: Commit generated metadata
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add metadata/
+          if git diff --cached --quiet; then
+            echo "Metadata is already up to date"
+          else
+            git commit -m "Generate profile metadata"
+            git push
+          fi
+      - name: Build the library
+        run: python scripts/build_index.py --out site
+      # Keep what was just built, so it is published with the new metadata.
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: site
 
-  deploy:
-    needs: build
+  publish:
+    needs: metadata # skipped when anything before it fails
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/configure-pages@v5
       - id: deployment
         uses: actions/deploy-pages@v4

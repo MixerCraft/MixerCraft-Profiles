@@ -29,24 +29,17 @@ New profiles and fixes are welcome. You need Python 3.8 or later to run the scri
 1. Fork the repository and create a branch.
 2. Add your profile as `profiles/<Name>.json`. The file name must exactly match the `name` inside the file.
 3. Add a picture as `img/<Name>.png`. 500×500 to 1000×1000 pixels works best, and it should be under 2 MB.
-4. Generate the metadata file:
-
-   ```sh
-   python scripts/build_index.py --write-metadata
-   ```
-
-5. Open `metadata/<Name>.json`, check the manufacturer and model, and fill in `author` and `description`. The author is set to `MixerCraft` if you leave it.
-6. Check everything:
+4. Set your own `author`, `description` and `version` in `metadata/<Name>.json` if you like. You can leave the file out: it is generated when your profile is merged.
+5. Check everything:
 
    ```sh
    python scripts/validate.py
-   python scripts/build_index.py --check-metadata
    ```
 
-7. Test the profile on the real device in MixerCraft, including faders, buttons and any LEDs.
-8. Open a pull request and complete the checklist.
+6. Test the profile on the real device in MixerCraft, including faders, buttons and any LEDs.
+7. Open a pull request and complete the checklist.
 
-The same checks run automatically on pull requests that change profiles, images, metadata or scripts.
+Every pull request is checked automatically. After a merge, the same workflow checks again, generates any missing metadata and publishes the library.
 
 When you change an existing profile, update its `version` and `description` by hand. The metadata script keeps values that are already there.
 
